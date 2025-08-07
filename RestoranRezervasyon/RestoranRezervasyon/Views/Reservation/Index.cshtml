@@ -1,0 +1,106 @@
+﻿
+ @model IEnumerable<RestoranRezervasyon.Models.Reservation>
+
+@{
+    ViewData["Title"] = "Rezervasyon Listesi";
+}
+
+
+
+<div class="container mt-5">
+    <div class="table-responsive card shadow p-4">
+        @* <h2 class="mb-4">Rezervasyonlar</h2> *@
+        <h2 class="mb-4 text-center text-primary fw-bold border-bottom pb-2">📋 Rezervasyon Listesi</h2>
+      
+        <form method="get" asp-action="Index" class="d-flex mb-3 align-items-center">
+            <input type="text" name="searchString" value="@(ViewData["CurrentFilter"] ?? "")"
+                   class="form-control w-25 me-2" placeholder="İsme göre ara..." />
+
+            <label for="reservationDate" class="me-2">Tarih:</label>
+            <input type="date" id="reservationDate" name="reservationDate"
+                   value="@(ViewData["ReservationDate"] ?? "")" class="form-control w-25 me-2" />
+
+            <button type="submit" class="btn btn-primary">Ara</button>
+        </form>
+
+
+        <table class="table align-middle table-hover table-striped table-bordered shadow-sm rounded overflow-hidden">
+            <thead class="table-dark text-center align-middle">
+                <tr class="text-center">
+                    <th>İsim</th>
+                    <th>Email</th>
+                    <th>Kişi Sayısı</th>
+                    <th>Tarih</th>
+                    <th>Saat</th>
+                    <th>Durum</th>
+                    @if (Context.Session.GetString("AdminUser") != null)
+                    {
+                        <th>İşlemler</th>
+                    }
+                </tr>
+                
+
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr class="text-center">
+                        <td>@item.Name</td>
+                        <td>@item.Email</td>
+                        <td>@item.NumberOfGuests</td>
+                        <td>@item.ReservationDate.ToShortDateString()</td>
+                        <td>@item.Time</td>
+                        <td>
+                            @if (item.Status == "Bekliyor")
+                            {
+                                <span class="btn btn-sm btn-outline-warning rounded-pill px-3">Bekliyor</span>
+                            }
+                            else if (item.Status == "Onaylandı")
+                            {
+                                <span class="btn btn-sm btn-outline-success rounded-pill px-3">Onaylandı</span>
+                            }
+                            else
+                            {
+                                <span class="btn btn-sm btn-outline-secondary rounded-pill px-3">@item.Status</span>
+                            }
+                        </td>
+
+                        @if (Context.Session.GetString("AdminUser") != null)
+                        {
+                            <td>
+                                <form asp-action="Approve" asp-route-id="@item.Id" method="post"
+                                      onsubmit="return confirm('Bu rezervasyonu onaylamak istediğinize emin misiniz?');"
+                                      style="display:inline">
+                                    <button type="submit" class="btn btn-outline-success btn-sm me-2" @(item.Status == "Onaylandı" ? "disabled" : "")>
+                                        ✔️ Onayla
+                                    </button>
+                                </form>
+
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post"
+                                      onsubmit="return confirm('Bu rezervasyonu silmek istediğinize emin misiniz?');"
+                                      style="display:inline;">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">🗑️ Sil</button>
+                                </form>
+
+                            </td>
+                        }
+
+                    </tr>
+              
+                    @if (Context.Session.GetString("AdminUser") != null)
+                    {
+                        <tr class="text-center">
+                            <td colspan="7">
+                                <div class="alert alert-secondary mb-0 py-2 px-3">
+                                    <strong class="text-dark">📝 Not:</strong>
+                                    <span class="fst-italic">@(!string.IsNullOrEmpty(item.Notes) ? item.Notes : "Not girilmemiş.")</span>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
