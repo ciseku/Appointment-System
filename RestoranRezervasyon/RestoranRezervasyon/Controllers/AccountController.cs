@@ -12,7 +12,7 @@ namespace RestoranRezervasyon.Controllers
 			return View();
 		}
 		//Post: Account/Login
-		[HttpPost]
+		[HttpPost] 
 		public IActionResult Login(string username, string password)
 		{
 			// kullanıcı doğrulama işlemi

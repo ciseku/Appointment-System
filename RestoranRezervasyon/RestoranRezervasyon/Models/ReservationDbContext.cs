@@ -9,5 +9,7 @@ namespace RestoranRezervasyon.Models
 		{
 		}
 		public DbSet<Reservation> Reservations { get; set; }
+		public DbSet<MenuItem> MenuItems { get; set; }
+
 	}
 }

@@ -25,16 +25,47 @@ namespace RestoranRezervasyon.Controllers
 		[ValidateAntiForgeryToken] //güvenlik için
 		public async Task<IActionResult> Create(Reservation reservation)
 		{
-			if (ModelState.IsValid) // model validasyon kurallarına uyuldu mu ?
+			DateTime today = DateTime.Today;
+			DateTime maxDate = today.AddMonths(1);
+
+			// Tarih kontrolü
+			if (reservation.ReservationDate < today)
+			{
+				ModelState.AddModelError("ReservationDate", "Geçmiş tarihe rezervasyon yapılamaz.");
+			}
+			else if (reservation.ReservationDate > maxDate)
+			{
+				ModelState.AddModelError("ReservationDate", "Rezervasyon en fazla 1 ay sonrasına yapılabilir.");
+			}
+
+			// Saat kontrolü (Time stringinden)
+			if (!TimeSpan.TryParse(reservation.Time, out TimeSpan reservationTime))
+			{
+				ModelState.AddModelError("Time", "Geçerli bir saat giriniz.");
+			}
+			else
+			{
+				TimeSpan start = new TimeSpan(9, 0, 0);
+				TimeSpan end = new TimeSpan(23, 0, 0);
+
+				if (reservationTime < start || reservationTime > end)
+				{
+					ModelState.AddModelError("Time", "Rezervasyon yalnızca 09:00 - 23:00 saatleri arasında yapılabilir.");
+				}
+			}
+
+			if (ModelState.IsValid)
 			{
 				_context.Reservations.Add(reservation);
 				await _context.SaveChangesAsync();
 				return RedirectToAction(nameof(Index));
 			}
+
 			return View(reservation);
 		}
 
-		
+
+
 		public async Task<IActionResult> Index(string searchString, DateTime? reservationDate)
 		{
 			var reservations = from r in _context.Reservations
@@ -80,12 +111,34 @@ namespace RestoranRezervasyon.Controllers
 		[ValidateAntiForgeryToken]
 		public async Task<IActionResult> Edit(int id, Reservation reservation)
 		{
-			if (string.IsNullOrEmpty(HttpContext.Session.GetString("AdminUser")))
+			if (id != reservation.Id) return NotFound();
+
+			DateTime today = DateTime.Today;
+			DateTime maxDate = today.AddMonths(1);
+
+			if (reservation.ReservationDate < today)
 			{
-				return RedirectToAction("Login", "Account");
+				ModelState.AddModelError("ReservationDate", "Geçmiş tarihe rezervasyon yapılamaz.");
+			}
+			else if (reservation.ReservationDate > maxDate)
+			{
+				ModelState.AddModelError("ReservationDate", "Rezervasyon en fazla 1 ay sonrasına yapılabilir.");
 			}
 
-			if (id != reservation.Id) return NotFound();
+			if (!TimeSpan.TryParse(reservation.Time, out TimeSpan reservationTime))
+			{
+				ModelState.AddModelError("Time", "Geçerli bir saat giriniz.");
+			}
+			else
+			{
+				TimeSpan start = new TimeSpan(9, 0, 0);
+				TimeSpan end = new TimeSpan(23, 0, 0);
+
+				if (reservationTime < start || reservationTime > end)
+				{
+					ModelState.AddModelError("Time", "Rezervasyon yalnızca 09:00 - 23:00 saatleri arasında yapılabilir.");
+				}
+			}
 
 			if (ModelState.IsValid)
 			{
@@ -96,6 +149,7 @@ namespace RestoranRezervasyon.Controllers
 
 			return View(reservation);
 		}
+
 
 		// GET: Reservation/Delete/5
 		public async Task<IActionResult> Delete(int? id)

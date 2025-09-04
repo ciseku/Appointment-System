@@ -1,0 +1,101 @@
+﻿@model RestoranRezervasyon.Models.MenuItem
+
+@{
+    ViewData["Title"] = "Menü Öğesini Düzenle";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-3 edit-card">
+        <div class="card-header bg-light">
+            <h3 class="mb-0 text-center text-primary">Menü Öğesini Düzenle</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="row g-4">
+                    <!-- Sol sütun: Ad, Kategori, Fiyat, Açıklama -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-bold">Adı</label>
+                            <input asp-for="Name" class="form-control" placeholder="Yemek adını giriniz" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Category" class="form-label fw-bold">Kategori</label>
+                            <select asp-for="Category" class="form-select">
+                                <option value="">Kategori Seçiniz</option>
+                                <optgroup label="Başlangıçlar">
+                                    <option value="Çorba">Çorba</option>
+                                    <option value="Salata">Salata</option>
+                                    <option value="Meze">Meze</option>
+                                    <option value="Atıştırmalık">Atıştırmalık</option>
+                                </optgroup>
+                                <optgroup label="Ana Yemekler">
+                                    <option value="Et Yemekleri">Et Yemekleri</option>
+                                    <option value="Tavuk Yemekleri">Tavuk Yemekleri</option>
+                                    <option value="Balık & Deniz Ürünleri">Balık & Deniz Ürünleri</option>
+                                    <option value="Vejetaryen / Vegan">Vejetaryen / Vegan</option>
+                                </optgroup>
+                                <optgroup label="Tatlılar">
+                                    <option value="Kek & Pasta">Kek & Pasta</option>
+                                    <option value="Dondurma">Dondurma</option>
+                                    <option value="Meyve Tabağı">Meyve Tabağı</option>
+                                </optgroup>
+                                <optgroup label="İçecekler">
+                                    <option value="Alkolsüz İçecek">Alkolsüz İçecek</option>
+                                    <option value="Alkollü İçecek">Alkollü İçecek</option>
+                                    <option value="Kahve & Çay">Kahve & Çay</option>
+                                </optgroup>
+                            </select>
+                            <span asp-validation-for="Category" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Price" class="form-label fw-bold">Fiyat (₺)</label>
+                            <input asp-for="Price" class="form-control" type="number" step="0.01" placeholder="Örn: 150.00" />
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-bold">Açıklama</label>
+                            <textarea asp-for="Description" class="form-control" rows="5" placeholder="Yemek hakkında detaylı açıklama..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Sağ sütun: Mevcut resim ve yeni fotoğraf -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Mevcut Resim</label><br />
+                            <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid rounded mb-3" style="max-height:250px; object-fit:cover;" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Yeni Resim Yükle (İsteğe bağlı)</label>
+                            <input class="form-control" type="file" name="imageFile" />
+                        </div>
+                    </div>
+                </div>
+
+                @* <div class="d-flex justify-content-center gap-3 mt-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-lg ">İptal</a>
+                    <button type="submit" class="btn btn-success btn-lg">💾 Güncelle</button>
+                </div> *@
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <a asp-action="Index" class="btn btn-cancel btn-lg">
+                        ← İptal
+                    </a>
+                    <button type="submit" class="btn btn-update btn-lg">
+                        💾 Güncelle
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

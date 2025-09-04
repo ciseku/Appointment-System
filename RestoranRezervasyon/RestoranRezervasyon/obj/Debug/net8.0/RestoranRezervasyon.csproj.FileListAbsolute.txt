@@ -342,3 +342,4 @@ D:\C#\RestoranRezervasyon\RestoranRezervasyon\RestoranRezervasyon\obj\Debug\net8
 D:\C#\RestoranRezervasyon\RestoranRezervasyon\RestoranRezervasyon\obj\Debug\net8.0\RestoranRezervasyon.pdb
 D:\C#\RestoranRezervasyon\RestoranRezervasyon\RestoranRezervasyon\obj\Debug\net8.0\RestoranRezervasyon.genruntimeconfig.cache
 D:\C#\RestoranRezervasyon\RestoranRezervasyon\RestoranRezervasyon\obj\Debug\net8.0\ref\RestoranRezervasyon.dll
+D:\C#\RestoranRezervasyon\RestoranRezervasyon\RestoranRezervasyon\obj\Debug\net8.0\RestoranRezervasyon.sourcelink.json

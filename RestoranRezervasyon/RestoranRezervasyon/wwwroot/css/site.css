@@ -1,22 +1,1136 @@
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    padding-top: 100px; /* Navbar yüksekliði kadar */ /*!*/
+}
+/**************************/ /* Masaüstünde otomatik, tablet/telefon full width */
+
+.custom-btn {
+    width: auto; /* Masaüstünde auto */
+}
+
+@media (max-width: 768px) {
+    .custom-btn {
+        width: 100%; /* Tablet ve telefonlarda full width */
+    }
+}
+/**********************************/ /* Navbar her zaman üstte sabit */
+
+
+.navbar {
+    position: fixed;
+    top: 10px; /* Üstten biraz boþluk */
+    left: 10px; /* Soldan boþluk */
+    right: 10px; /* Saðdan boþluk */
+    border-radius: 55px; /* Yuvarlak köþeler */
+    width: auto; /* Kenarlardan taþmayý önler */
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Hafif gölge */
+}
+
+/* Hamburger menü açýldýðýnda içerik düzgün alt alta - sadece mobilde arka plan */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background-color: #343a40; /* mobil ve tablet arka planý */
+        border-radius: 55px;
+        overflow: hidden; /* taþan kýsmý gizle */
+        padding: 0; /* collapse içinde padding sýfýr */
+        transition: height 0.2s ease; /* kapanma animasyonu hýzlý */
+    }
+
+    .navbar-nav {
+        flex-direction: column; /* dikey menü */
+        align-items: center; /* ortala */
+        text-align: center;
+        padding: 10px 0; /* padding collapse dýþýnda */
+    }
+
+        .navbar-nav .nav-item {
+            margin-bottom: 5px; /* linkler arasý boþluk */
+        }
+
+        /* Saðdaki admin menüyü ortala/baþlangýca al */
+        .navbar-nav.ms-auto {
+            margin-left: 0 !important;
+            justify-content: center;
+        }
+}
+
+
+
+/* Aktif sayfa linki */
+.navbar-nav .nav-link.active {
+    color: #f39c12 !important; /* turuncu vurgulu */
+    font-weight: bold;
+    border-bottom: 2px solid #f39c12;
+}
+/**************************yukarýsý navbar*/
+/*Arama butonlarý için css index sayfasýndaki*/
+
+@media (max-width: 768px) {
+    .search-form .form-control, .search-form button {
+        width: 100% !important;
+        margin-bottom: 0.5rem;
+    }
+
+    .search-form {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+}
+/*Ýndexteki tabloyu responsive hale getirmek için */ /* Tablolarýn mobilde sýðmasý için */ /* Mobilde tabloyu alt alta kart gibi göster */
+
+@media (max-width: 768px) {
+    .table-responsive table {
+        border: 0;
+    }
+
+    .table-responsive thead {
+        display: none; /* Baþlýklarý gizle */
+    }
+
+    .table-responsive tr {
+        display: block;
+        margin-bottom: 1rem;
+        border: 1px solid #dee2e6;
+        border-radius: 0.25rem;
+        padding: 0.5rem;
+    }
+
+    .table-responsive td {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.25rem 0.5rem;
+        text-align: left;
+    }
+
+        .table-responsive td::before {
+            content: attr(data-label);
+            font-weight: bold;
+        }
+    /* Formu mobilde alt alta diz */
+
+    .search-form input, .search-form label, .search-form button {
+        width: 100% !important;
+        margin-bottom: 0.5rem;
+    }
+
+    .search-form {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+}
+/*Onayla ve sil butonlarýný ortaladýk */
+
+@media (max-width: 768px) {
+    .table-responsive td.actions-cell {
+        display: flex !important;
+        justify-content: center; /* Ortala */
+        gap: 0.5rem; /* Butonlar arasý boþluk */
+        flex-wrap: wrap; /* Dar ekranda taþmayý engelle */
+    }
+
+        .table-responsive td.actions-cell form {
+            margin: 0; /* Gereksiz boþluklarý kaldýr */
+        }
+
+        .table-responsive td.actions-cell button {
+            flex: 0 0 auto; /* Buton kendi geniþliðinde kalsýn */
+            min-width: 80px; /* Çok dar olmasýn */
+        }
+}
+
+@media (max-width: 768px) {
+    .table-responsive td.note-cell {
+        display: block !important;
+        width: 100% !important;
+        text-align: left; /* Ýsteðe göre sola hizala */
+        padding: 0.5rem 0 !important;
+    }
+
+        .table-responsive td.note-cell .alert {
+            width: 100%;
+            margin: 0;
+            box-sizing: border-box;
+        }
+}
+@media (max-width: 992px) and (min-width: 768px) {
+    .table-responsive td.actions-cell {
+        display: flex !important;
+        justify-content: center; /* Ortala */
+        gap: 0.5rem; /* Butonlar arasý boþluk */
+        flex-wrap: wrap; /* Dar ekranda alt alta geçiþ */
+    }
+
+        .table-responsive td.actions-cell form {
+            margin: 0; /* Gereksiz boþluklarý kaldýr */
+            flex: 1 1 45%; /* Her form ayný oranda büyüsün, iki buton yan yana kalacak */
+        }
+
+        .table-responsive td.actions-cell button {
+            width: 100%; /* Buton formu doldursun */
+            min-width: 0; /* Daralmayý engelleme */
+        }
+}
+
+
+/************ ANASAYFA HERO ALANI**************/
+
+/* Sadece Anasayfa HERO KISMI */
+body.home-hero {
+    margin: 0;
+    padding: 0;
+}
+
+    body.home-hero .hero {
+        width: 100vw; /* Tam ekran geniþlik */
+        height: 100vh; /* Tüm ekran yüksekliði */
+        background-image: url('/images/hero.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+.hero-overlay {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+    padding: 60px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+    .hero-overlay:hover {
+        transform: scale(1.02);
+    }
+    .hero-overlay h1 {
+        font-size: 4rem;
+        animation: fadeInDown 1s ease-out;
+    }
+
+    .hero-overlay p {
+        font-size: 1.5rem;
+        animation: fadeInUp 1.2s ease-out;
+    }
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.hero-overlay .btn-warning {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+    .hero-overlay .btn-warning:hover {
+        transform: translateY(-3px);
+        background-color: #e67e22; /* turuncuya yakýn ton */
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+/*****************KISA TANITIM KISMI*******************/
+section.container.text-center {
+    background: linear-gradient(135deg, #ffe5d9 0%, #ffd6a5 100%); /* Sýcak pastel tonlar */
+    padding: 60px 20px;
+    border: 1px solid rgba(243, 156, 18, 0.3); /* Turuncu ton, yarý saydam */
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+    section.container.text-center:hover {
+        transform: translateY(-5px);
+        background-position: right bottom;
+        border-color: rgba(243, 156, 18, 0.8);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+
+    section.container.text-center h2 {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        position: relative;
+        display: inline-block;
+    }
+
+        section.container.text-center h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: #f39c12;
+            margin: 8px auto 0;
+            border-radius: 2px;
+            animation: slideIn 1s ease-out forwards;
+        }
+
+@keyframes slideIn {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 50px;
+    }
+}
+section.container.text-center p {
+    font-size: 1.1rem;
+    color: #495057;
+    line-height: 1.8;
+    max-width: 700px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeIn 1.5s ease forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/*********ÖNE ÇIKAN YEMEKLERR******/
+/* Öne Çýkan Yemekler - Kart Tasarýmý */
+.featured-meals .card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+}
+
+    .featured-meals .card img {
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .featured-meals .card:hover img {
+        transform: scale(1.05); /* hover'da zoom efekti */
+    }
+
+.featured-meals .card-body {
+    background: #fff;
+    padding: 20px;
+}
+
+.featured-meals .card-title {
+    font-weight: 700;
+    color: #333;
+}
+
+.featured-meals .card-text {
+    font-size: 0.95rem;
+    color: #666;
+}
+
+/* Menü butonu */
+..featured-meals .btn {
+    border-radius: 25px;
+    font-weight: bold;
+    background: #222;
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.featured-meals .btn:hover {
+    background: #c59d5f; /* altýn tonlarý */
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: linear-gradient(45deg, #ff512f, #dd2476);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+/*****************/
+/********MÝNÝ HAKKIMIZDA *******/
+/* Deneyim Section */
+section.py-5 {
+    background: linear-gradient(135deg, #f9f9f9, #fff);
+    position: relative;
+    overflow: hidden;
+}
+
+    section.py-5::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        left: -50px;
+        width: 150px;
+        height: 150px;
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 50%;
+        z-index: 0;
+    }
+
+    section.py-5::after {
+        content: "";
+        position: absolute;
+        bottom: -60px;
+        right: -60px;
+        width: 200px;
+        height: 200px;
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 50%;
+        z-index: 0;
+    }
+
+    section.py-5 .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Baþlýk */
+    section.py-5 h2 {
+        font-size: 2.5rem;
+        color: #222;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    /* Açýklama metni */
+    section.py-5 p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    /* Ýstatistikler */
+    section.py-5 .row h3 {
+        font-size: 2rem;
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+        section.py-5 .row h3:hover {
+            transform: scale(1.2);
+            color: #c59d5f; /* altýn tonlarý */
+        }
+
+    /* Buton */
+    section.py-5 a.btn {
+        border-radius: 25px;
+        font-weight: bold;
+        background: #222;
+        color: #fff;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+        section.py-5 a.btn:hover {
+            background: #c59d5f; /* altýn tonlarý */
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+/*******************************/
+
+/* Navbar altýnda kalan içerikler için boþluk */
+.content-below-navbar {
+    margin-top: 60px; /* navbar yüksekliði + biraz boþluk */
+}
+
+/* Responsive düzeltme (tablet/mobil) */
+@media (max-width: 768px) {
+    .content-below-navbar {
+        margin-top: 80px;
+    }
+}
+
+
+
+
+
+/*MENÜ eDÝT SAYFASI ÝÇÝN CSS*/
+/* Menü Düzenleme Kartý */
+.edit-card {
+    background-color: #ffffff; /* Beyaz arka plan */
+    border-radius: 15px; /* Yuvarlatýlmýþ köþeler */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1); /* Hafif gölge */
+    padding: 30px; /* Ýç boþluk */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Hover animasyonu */
+}
+
+    .edit-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    /* Form inputlarý modern görünüm */
+    .edit-card .form-control,
+    .edit-card .form-select {
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        padding: 10px 12px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .edit-card .form-control:focus,
+        .edit-card .form-select:focus {
+            border-color: #80bdff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.25);
+        }
+
+    /* Butonlar soft renkli */
+    /* Güncelle Butonu */
+    .edit-card .btn-update {
+        background-color: #28a745; /* Daha canlý yeþil */
+        border-color: #28a745;
+        color: white;
+        border-radius: 8px;
+        font-weight: 500;
+        padding: 0.6rem 1.5rem;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+        .edit-card .btn-update:hover {
+            background-color: #218838; /* Hover daha koyu yeþil */
+            transform: translateY(-2px);
+        }
+
+    /* Ýptal Butonu */
+    .edit-card .btn-cancel {
+        background-color: #dc3545; /* Soft kýrmýzý */
+        border-color: #dc3545;
+        color: white;
+        border-radius: 8px;
+        font-weight: 500;
+        padding: 0.6rem 1.5rem;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+        .edit-card .btn-cancel:hover {
+            background-color: #c82333; /* Hover kýrmýzý ton koyu */
+            transform: translateY(-2px);
+        }
+
+/**** MENÜ LÝSTELEME SAYFASI CSS ****/
+/* Menü Baþlýðý */
+.category-title {
+    font-size: 1.6rem;
+    color: #2c3e50; /* Modern koyu mavi/gri */
+    border-bottom: 2px solid #f39c12;
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+}
+
+/* Menü Kartlarý */
+.menu-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .menu-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .menu-card img {
+        height: 200px;
+        object-fit: cover;
+    }
+
+    /* Card içindeki baþlýklar ve fiyat */
+    .menu-card .card-title {
+        font-size: 1.2rem;
+        color: #34495e;
+        margin-bottom: 5px;
+    }
+
+    .menu-card .card-text {
+        font-size: 0.95rem;
+        color: #555;
+    }
+
+/* Admin butonlarý */
+.admin-buttons .btn-warning {
+    background-color: #f39c12;
+    border-color: #d35400;
+    color: white;
+    transition: background-color 0.2s ease;
+}
+
+    .admin-buttons .btn-warning:hover {
+        background-color: #d35400;
+    }
+
+.admin-buttons .btn-danger {
+    background-color: #e74c3c;
+    border-color: #c0392b;
+    color: white;
+    transition: background-color 0.2s ease;
+}
+
+    .admin-buttons .btn-danger:hover {
+        background-color: #c0392b;
+    }
+
+/* Responsive: küçük ekranlarda butonlar alt alta */
+@media (max-width: 768px) {
+    .admin-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+        .admin-buttons .btn {
+            width: auto; /* tüm ekraný kaplamasýn */
+            min-width: 100px; /* sabit bir minimum geniþlik */
+            text-align: center;
+        }
+}
+
+/******* MENÜYE YENÝ ÖÐE EKLE KISMI*******/
+
+
+/***********ABOUT*********/
+/* Hero About */
+.hero-about {
+    height: 100vh; /* Ekranýn tamamý */
+    background: url('/images/hero-about.jpg') center/cover no-repeat;
+    position: relative;
+}
+
+    .hero-about .hero-overlay {
+        background: rgba(0,0,0,0.4); /* Hafif koyu overlay */
+        padding: 3rem;
+        border-radius: 10px;
+    }
+
+/* Fade-in animasyonlarý */
+.animate-fade {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+    animation-fill-mode: forwards;
+}
+
+.animate-fade-delay {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s 0.3s forwards;
+    animation-fill-mode: forwards;
+}
+
+.animate-fade-delay2 {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s 0.6s forwards;
+    animation-fill-mode: forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scroll down ok animasyonu */
+.scroll-down i {
+    color: #fff;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+}
+@media (max-width: 1200px) {
+    .hero-about .hero-overlay {
+        padding: 2.5rem;
+    }
+
+        .hero-about .hero-overlay h1 {
+            font-size: 3rem;
+        }
+
+        .hero-about .hero-overlay p {
+            font-size: 1.25rem;
+        }
+}
+
+@media (max-width: 992px) {
+    .hero-about .hero-overlay {
+        padding: 2rem;
+    }
+
+        .hero-about .hero-overlay h1 {
+            font-size: 2.5rem;
+        }
+
+        .hero-about .hero-overlay p {
+            font-size: 1.1rem;
+        }
+}
+
+@media (max-width: 768px) {
+    .hero-about {
+        height: 80vh;
+    }
+
+        .hero-about .hero-overlay {
+            padding: 1.5rem;
+        }
+
+            .hero-about .hero-overlay h1 {
+                font-size: 2rem;
+            }
+
+            .hero-about .hero-overlay p {
+                font-size: 1rem;
+            }
+
+    .scroll-down {
+        bottom: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-about {
+        height: 70vh;
+    }
+
+        .hero-about .hero-overlay {
+            padding: 1rem;
+        }
+
+            .hero-about .hero-overlay h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero-about .hero-overlay p {
+                font-size: 0.95rem;
+            }
+
+    .scroll-down i {
+        font-size: 1.25rem;
+    }
+}
+
+/****************RETORAN HÝKAYESÝ*****************/
+
+ /* Hikaye Bölümü (Lux Style) */
+.story {
+    background: linear-gradient(135deg, #faf9f6, #fdfdfd);
+    border-top: 3px solid #c59d5f; /* altýn tonunda ince çizgi */
+    border-bottom: 3px solid #c59d5f;
+    padding: 60px 15px; /* responsive padding */
+    position: relative;
+    overflow: hidden;
+}
+
+.story::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(197,157,95,0.3), transparent 70%);
+    border-radius: 50%;
+    animation: float 6s infinite alternate ease-in-out;
+}
+
+    .story h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        color: #c59d5f; /* Altýn renk veya istediðin renk */
+        position: relative;
+        display: inline-block; /* Çizginin yazýnýn geniþliðine göre ortalanmasý için */
+    }
+
+        .story h2::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #c59d5f; /* Altýn çizgi */
+            margin: 10px auto 0 auto; /* Otomatik margin ile ortalanýyor */
+            border-radius: 2px;
+        }
+
+
+.story p {
+    line-height: 1.8;
+    font-size: 1.1rem;
+    color: #444;
+}
+
+/* Görsel efekt */
+.story img {
+    border: 4px solid #f5f5f5;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border-radius: 20px;
+    transition: transform 0.6s ease;
+    width: 100%;  responsive 
+    height: auto;
+}
+ 
+
+    .story img:hover {
+        transform: scale(1.05);
+    }
+
+/* Animasyon */
+@keyframes float {
+    from {
+        transform: translateY(0px);
+    }
+
+    to {
+        transform: translateY(20px);
+    }
+}
+
+/* Responsive ayarlar */
+@media (max-width: 992px) {
+    .story h2 {
+        font-size: 2rem;
+    }
+
+    .story p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .story {
+        padding: 40px 15px;
+    }
+
+        .story h2 {
+            font-size: 1.7rem;
+        }
+
+        .story p {
+            font-size: 0.95rem;
+        }
+}
+/************ÞEFLER***********/
+.team-card {
+    flex: 0 0 22%; /* Büyük ekranlarda 4 yan yana */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s, box-shadow 0.4s;
+    margin-bottom: 1.5rem;
+    min-height: 450px; /* Kartlarýn eþit yüksekliði */
+}
+
+    .team-card .card-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* Yazýyý dikey ortala */
+        align-items: center; /* Yazýyý yatay ortala */
+        padding: 1.5rem;
+        text-align: center;
+    }
+    .team-card .card-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #c59d5f; /* Altýn ton */
+        margin-bottom: 0.5rem;
+    }
+
+    .team-card .card-text {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.4;
+    }
+
+    /* Hover efekti */
+    .team-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .team-card img {
+        border-radius: 15px 15px 0 0;
+        height: 300px; /* Fotoðraf sabit yükseklikte */
+        width: 100%;
+        object-fit: cover;
+        object-position: top center;
+    }
+
+/*********DEÐERLERÝMÝZ*******/
+/* Deðerlerimiz Bölümü */
+.values {
+    background: linear-gradient(135deg, #fdfcfb, #f7f4f0); /* çok soluk krem tonlarý */
+    border-radius: 20px;
+    padding: 80px 0;
+    position: relative;
+}
+
+    .values h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        color: #c59d5f;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+
+        .values h2::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #c59d5f;
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+/* Kartlar */
+.value-card {
+    background: #fff5e6;
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform 0.4s, box-shadow 0.4s;
+    text-align: center;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+    .value-card h3 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .value-card p {
+        font-size: 1.1rem;
+        color: #555;
+        font-weight: 500;
+    }
+
+    /* Hover efekti */
+    .value-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+/* Responsive */
+@media (max-width: 992px) {
+    .value-card {
+        min-height: 160px;
+    }
+}
+
+@media (max-width: 576px) {
+    .value-card {
+        min-height: 140px;
+    }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .value-card {
+        min-height: 180px;
+    }
+}
+
+@media (max-width: 576px) {
+    .value-card {
+        min-height: 160px;
+        padding: 1.5rem 1rem;
+    }
+}
+
+section::before,
+section::after {
+    content: none !important;
+}
+/******GALERÝ******/
+.section-title {
+    position: relative;
+    display: inline-block;
+}
+
+    .section-title::after {
+        content: "";
+        display: block;
+        width: 80px; /* Çizgi uzunluðu */
+        height: 3px; /* Çizgi kalýnlýðý */
+        background: linear-gradient(90deg, #d4af37, #f5d76e); /* Altýn tonlu */
+        margin: 10px auto 0; /* Ortalayýp boþluk ekler */
+        border-radius: 2px; /* Uçlarý yuvarlatýr */
+    }
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+    .gallery-grid img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        }
+
+/***********öDÜLLER BASIN*********/
+
+/* Awards Section */
+.awards {
+    background: linear-gradient(135deg, #1a1a1a, #2c2c2c);
+    position: relative;
+}
+
+    .awards h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        color: #f8f9fa;
+        position: relative;
+        display: inline-block;
+    }
+
+        .awards h2::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #c59d5f;
+            margin: 12px auto 0 auto;
+            border-radius: 2px;
+        }
+
+    .awards p.fs-5 {
+        color: #ddd;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+/* Award Cards */
+.award-card {
+    border: none;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    text-align: center;
+}
+
+    .award-card img {
+        transition: transform 0.3s ease;
+    }
+
+    .award-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+        .award-card:hover img {
+            transform: scale(1.05);
+        }
+
+    .award-card h5 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        margin-top: 10px;
+        color: #c59d5f;
+    }
+
+    .award-card p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #444;
+    }
+
+/* Responsive */
+@media (max-width: 992px) {
+    .award-card {
+        padding: 2rem 1rem;
+    }
+
+        .award-card h5 {
+            font-size: 1.2rem;
+        }
+
+        .award-card p {
+            font-size: 0.9rem;
+        }
+}
+
+@media (max-width: 576px) {
+    .awards h2 {
+        font-size: 2rem;
+    }
+
+    .award-card {
+        margin-bottom: 1.5rem;
+    }
 }

@@ -1,4 +1,4 @@
-﻿
+﻿  
 @model RestoranRezervasyon.Models.Reservation
 
 @{
@@ -9,46 +9,55 @@
     <div class="card shadow p-4">
         <h2 class="mb-4">Rezervasyon Formu</h2>
 
-        <form asp-action="Create" method="post">
+        <form asp-action="Create" method="post" id="reservationForm">
             <div class="row">
                 <div class="col-md-6 mb-3">
                     <label asp-for="Name" class="form-label"></label>
-                    <input asp-for="Name" class="form-control" />
+                    <input asp-for="Name" class="form-control" autocomplete="off" />
                     <span asp-validation-for="Name" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-6 mb-3">
                     <label asp-for="Email" class="form-label"></label>
-                    <input asp-for="Email" class="form-control" />
+                    <input asp-for="Email" class="form-control" autocomplete="off" />
                     <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-4 mb-3">
                     <label asp-for="NumberOfGuests" class="form-label"></label>
                     <input asp-for="NumberOfGuests" type="number" class="form-control" min="1" />
-                    <span asp-validation-for="NumberOfGuests" class="text-danger"></span>
+                    <span id="guests-validation-message" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-4 mb-3">
                     <label asp-for="ReservationDate" class="form-label"></label>
-                    <input asp-for="ReservationDate" type="date" class="form-control" />
-                    <span asp-validation-for="ReservationDate" class="text-danger"></span>
+                    <input asp-for="ReservationDate" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           max="@DateTime.Today.AddMonths(1).ToString("yyyy-MM-dd")" class="form-control" />
+                    <span id="date-validation-message" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-4 mb-3">
                     <label asp-for="Time" class="form-label"></label>
-                    <input asp-for="Time" type="time" class="form-control" />
-                    <span asp-validation-for="Time" class="text-danger"></span>
+                    <input asp-for="Time" type="time" class="form-control" min="09:00" max="23:00" />
+                    <span id="time-validation-message" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-12 mb-3">
                     <label asp-for="Notes" class="form-label"></label>
                     <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Notes" class="text-danger"></span>
                 </div>
             </div>
 
-            <button type="submit" class="btn btn-success">Rezervasyon Oluştur</button>
+            @* <button type="submit" class="btn btn-success">Rezervasyon Oluştur</button> *@
+
+            <button type="submit" class="btn btn-success custom-btn">
+                Rezervasyon Oluştur
+            </button>
+
+
         </form>
+
     </div>
 </div>
 
@@ -56,4 +65,87 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("reservationForm");
+
+            // Input elemanlarını ve hata mesajı alanlarını seçin
+            const numberInput = form.querySelector('input[name="NumberOfGuests"]');
+            const numberMessage = document.getElementById("guests-validation-message");
+
+            const dateInput = form.querySelector('input[name="ReservationDate"]');
+            const dateMessage = document.getElementById("date-validation-message");
+
+            const timeInput = form.querySelector('input[name="Time"]');
+            const timeMessage = document.getElementById("time-validation-message");
+
+            // Hata mesajını gösterme ve gizleme fonksiyonları
+            function showValidationMessage(element, message) {
+                element.textContent = message;
+            }
+
+            function hideValidationMessage(element) {
+                element.textContent = "";
+            }
+
+            // Her bir input için doğrulama fonksiyonları
+            function validateNumberOfGuests() {
+                if (numberInput.value < 1) {
+                    showValidationMessage(numberMessage, "Kişi sayısı en az 1 olmalıdır.");
+                    return false;
+                } else {
+                    hideValidationMessage(numberMessage);
+                    return true;
+                }
+            }
+
+            function validateReservationDate() {
+                const minDate = new Date("@DateTime.Today.ToString("yyyy-MM-dd")");
+                const maxDate = new Date("@DateTime.Today.AddMonths(1).ToString("yyyy-MM-dd")");
+                const selectedDate = new Date(dateInput.value);
+
+                if (isNaN(selectedDate.getTime()) || selectedDate < minDate || selectedDate > maxDate) {
+                    showValidationMessage(dateMessage, "Geçerli bir tarih seçiniz.");
+                    return false;
+                } else {
+                    hideValidationMessage(dateMessage);
+                    return true;
+                }
+            }
+
+            function validateTime() {
+                if (timeInput.value < "09:00" || timeInput.value > "23:00") {
+                    showValidationMessage(timeMessage, "Saat 09:00 ile 23:00 arasında olmalıdır.");
+                    return false;
+                } else {
+                    hideValidationMessage(timeMessage);
+                    return true;
+                }
+            }
+
+            // Input'lara 'change' olay dinleyicilerini ekleyin
+            if (numberInput) {
+                numberInput.addEventListener("change", validateNumberOfGuests);
+            }
+            if (dateInput) {
+                dateInput.addEventListener("change", validateReservationDate);
+            }
+            if (timeInput) {
+                timeInput.addEventListener("change", validateTime);
+            }
+
+            // Form gönderildiğinde son kontrol
+            form.addEventListener("submit", function (e) {
+                // Submit'ten önce tüm doğrulamaları bir kez daha çalıştırın
+                const isGuestsValid = validateNumberOfGuests();
+                const isDateValid = validateReservationDate();
+                const isTimeValid = validateTime();
+
+                // Eğer herhangi bir doğrulama başarısızsa gönderimi durdur
+                if (!isGuestsValid || !isDateValid || !isTimeValid) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
 }

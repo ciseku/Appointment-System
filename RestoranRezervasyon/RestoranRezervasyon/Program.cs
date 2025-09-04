@@ -31,9 +31,7 @@ app.UseSession();
 app.UseAuthorization();
 
 app.MapControllerRoute(
-	//name: "default",
-	//pattern: "{controller=Home}/{action=Index}/{id?}");
 	name: "default",
-	pattern: "{controller=Reservation}/{action=Create}/{id?}");
+	pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();

@@ -15,11 +15,11 @@
         <form method="post" asp-action="Login">
             <div class="mb-3">
                 <label for="username" class="form-label">Kullanıcı Adı</label>
-                <input type="text" id="username" name="username" class="form-control" placeholder="Kullanıcı adınızı girin" required />
+                <input type="text" id="username" name="username" class="form-control" placeholder="Kullanıcı adınızı girin" required autocomplete="off" />
             </div>
             <div class="mb-3">
                 <label for="password" class="form-label">Şifre</label>
-                <input type="password" id="password" name="password" class="form-control" placeholder="Şifrenizi girin" required />
+                <input type="password" id="password" name="password" class="form-control" placeholder="Şifrenizi girin" required autocomplete="off" />
             </div>
 
             @if (ViewBag.ErrorMessage != null)

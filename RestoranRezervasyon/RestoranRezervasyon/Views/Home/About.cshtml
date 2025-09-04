@@ -1,0 +1,182 @@
+﻿@{
+    ViewData["Title"] = "Hakkımızda";
+}
+
+<!-- Hero / Başlık Alanı -->
+<section class="hero-about position-relative d-flex align-items-center justify-content-center text-center text-light">
+    <div class="hero-overlay p-5 rounded">
+        <h1 class="display-3 fw-bold animate-fade">Hakkımızda</h1>
+        <p class="lead animate-fade-delay">La Luna: Lezzet, kalite ve güvenin adresi</p>
+        <a class="btn btn-warning btn-lg mt-4 animate-fade-delay2" asp-controller="Home" asp-action="Index">
+            Anasayfaya Dön →
+        </a>
+        <div class="scroll-down mt-5">
+            <i class="bi bi-chevron-double-down fs-2"></i>
+        </div>
+    </div>
+</section>
+
+<!-- Restoran Hikayesi -->
+<section class="story py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- Sol taraf: görsel -->
+            <div class="col-lg-6 mb-4 mb-lg-0 ">
+                <img src="~/images/story1.jpg" alt="Bizim Hikayemiz" class="img-fluid story-img ">
+            </div>
+            <!-- Sağ taraf: yazı -->
+            <div class="col-lg-6 text-lg-start text-center">
+                <h2 class="fw-bold mb-4">Bizim Hikayemiz</h2>
+                <p class="text-muted fs-5 mb-3">
+                    2005 yılında kurulan <span class="fw-semibold text-dark">La Luna</span>,
+                    müşterilerine daima taze ve kaliteli malzemelerle hazırlanmış yemekler sunmayı misyon edindi.
+                </p>
+                <p class="text-muted fs-5">
+                    Vizyonumuz, geleneksel tatları modern dokunuşlarla harmanlayarak unutulmaz bir deneyim yaşatmaktır.
+                    Sizleri ağırlamaktan mutluluk duyuyoruz.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Şef / Ekip Tanıtımı -->
+<section class="team py-5 bg-light">
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-3">
+            <div class="card team-card shadow-sm">
+                <img src="/images/şef1.jpg" class="card-img-top" alt="Baş Şef">
+                <div class="card-body">
+                    <h5 class="card-title">Ahmet Yılmaz</h5>
+                    <p class="card-text text-muted">Baş Şef – 15 yıl deneyim</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card team-card shadow-sm">
+                <img src="/images/şef2.jpg" class="card-img-top" alt="Sous Chef">
+                <div class="card-body">
+                    <h5 class="card-title">Elif Kaya</h5>
+                    <p class="card-text text-muted">Sous Şef – Modern tarif uzmanı</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card team-card shadow-sm">
+                <img src="/images/şef3.jpg" class="card-img-top" alt="Yardımcı Şef">
+                <div class="card-body">
+                    <h5 class="card-title">Sena Sayar</h5>
+                    <p class="card-text text-muted">Yardımcı Şef – 5 yıl deneyim</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card team-card shadow-sm">
+                <img src="/images/şef4.jpg" class="card-img-top" alt="Yeni Şef">
+                <div class="card-body">
+                    <h5 class="card-title">Murat Demir</h5>
+                    <p class="card-text text-muted">Şef – Uzman tatlar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Değerlerimiz -->
+<section class="values py-5">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-4">Değerlerimiz</h2>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-3">
+                <div class="value-card p-4 shadow-sm">
+                    <h3>🌿</h3>
+                    <p>Doğal ve taze ürünler</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="value-card p-4 shadow-sm">
+                    <h3>✨</h3>
+                    <p>Hijyen ve kalite</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="value-card p-4 shadow-sm">
+                    <h3>🤝</h3>
+                    <p>Müşteri memnuniyeti</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Fotoğraf / Video Galeri -->
+<section class="gallery py-5 bg-light">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-4 section-title">Galerimiz</h2>
+        <div class="gallery-grid">
+            <img src="/images/mekan1.jpg" >
+            <img src="/images/mekan2.jpg" >
+            <img src="/images/mekan3.jpg" ">
+            <img src="/images/mekan4.jpg" >
+            <img src="/images/mekan5.jpg" >
+            <img src="/images/mekan6.jpg" >
+            <img src="/images/mekan7.jpg" >
+            <img src="/images/mekan8.jpg" >
+            <img src="/images/mekan9.jpg" >
+            <img src="/images/mekan10.jpg" >
+            <img src="/images/mekan.jpg" >
+            <!-- Yeni fotoğrafları buraya ekleyebilirsin -->
+        </div>
+    </div>
+</section>
+
+
+<!-- Ödüller / Basın -->
+<section class="awards py-5 bg-dark">
+    <div class="container text-center text-light">
+        <h2 class="fw-bold mb-4">Ödüllerimiz & Basında Biz</h2>
+        <p class="fs-5">La Luna, gastronomi dünyasında birçok ödül kazanmış ve uluslararası basında yer bulmuştur.</p>
+
+        <div class="row g-4 justify-content-center mt-4">
+            <!-- Michelin Yıldızı -->
+            <div class="col-md-4">
+                <div class="award-card p-4 shadow-lg rounded-4 h-100 bg-light text-dark">
+                    <img src="/images/ödül1.jpg" class="img-fluid mb-3" alt="Michelin Yıldızı" style="max-height:100px;">
+                    <h5 class="fw-bold">Michelin Yıldızı</h5>
+                    <p class="small">
+                        La Luna, üstün mutfak kalitesi ve benzersiz gastronomik deneyimi sayesinde
+                        <strong>Michelin Yıldızı</strong> ile ödüllendirilmiştir.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Gault Millau -->
+            <div class="col-md-4">
+                <div class="award-card p-4 shadow-lg rounded-4 h-100 bg-light text-dark">
+                    <img src="/images/ödül2.jpeg" class="img-fluid mb-3" alt="Gault Millau" style="max-height:100px;">
+                    <h5 class="fw-bold">Gault Millau Rehberi</h5>
+                    <p class="small">
+                        Avrupa’nın saygın gastronomi rehberlerinden <strong>Gault Millau</strong> tarafından
+                        seçilen en iyi restoranlardan biri olarak ödül kazanmıştır.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Basında Biz -->
+            <div class="col-md-4">
+                <div class="award-card p-4 shadow-lg rounded-4 h-100 bg-light text-dark">
+                    <img src="/images/basinda.jpeg" class="img-fluid mb-3" alt="Basında Biz" style="max-height:100px;">
+                    <h5 class="fw-bold">Basında Biz</h5>
+                    <p class="small">
+                        New York Times, Le Monde ve Hürriyet gibi ulusal ve uluslararası basında
+                        <strong>La Luna’nın mutfak başarıları</strong> geniş yer bulmuştur.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

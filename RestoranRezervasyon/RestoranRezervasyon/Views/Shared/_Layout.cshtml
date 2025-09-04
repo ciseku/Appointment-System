@@ -5,57 +5,101 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - RestoranRezervasyon</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/RestoranRezervasyon.styles.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Lora&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="@ViewData["BodyClass"]">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand fs-4 fw-bold" asp-controller="Reservation" asp-action="Create">🍽️ Rezervasyon Sistemi</a>
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/image1.png" alt="La Luna" height="80" width="140">
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <div class="navbar-collapse collapse justify-content-between justify-content-between">
                     <ul class="navbar-nav me-auto">
+                        <a class="nav-link text-light @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home"
+    && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")"
+                           asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+
+
+                        <a class="nav-link text-light @(ViewContext.RouteData.Values["controller"]?.ToString() == "Reservation"
+    && ViewContext.RouteData.Values["action"]?.ToString() == "Create" ? "active" : "")"
+                           asp-controller="Reservation" asp-action="Create">Yeni Rezervasyon</a>
+
+
                         <li class="nav-item">
-                            <a class="nav-link text-light" asp-controller="Reservation" asp-action="Create">Yeni Rezervasyon</a>
+                            <a class="nav-link text-light @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" && ViewContext.RouteData.Values["controller"]?.ToString() == "Reservation" ? "active" : "")"
+                               asp-controller="Reservation" asp-action="Index">Rezervasyon Listesi</a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-light" asp-controller="Reservation" asp-action="Index">Rezervasyon Listesi</a>
+                            <a class="nav-link text-light @(ViewContext.RouteData.Values["controller"]?.ToString() == "Menu"
+        && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")"
+                               asp-controller="Menu" asp-action="Index">Menü</a>
                         </li>
+
+
+                        <li class="nav-item">
+                            <a class="nav-link text-light @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home"
+        && ViewContext.RouteData.Values["action"]?.ToString() == "About" ? "active" : "")"
+                               asp-controller="Home" asp-action="About">Hakkımızda</a>
+                        </li>
+
                     </ul>
 
                     <ul class="navbar-nav ms-auto">
                         @if (Context.Session.GetString("AdminUser") == null)
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-light" asp-controller="Account" asp-action="Login">🔐 Admin Giriş</a>
+                                <a class="nav-link text-light @(ViewContext.RouteData.Values["controller"]?.ToString() == "Account"
+                                        && ViewContext.RouteData.Values["action"]?.ToString() == "Login"
+                                        ? "active" : "")"
+                                   asp-controller="Account" asp-action="Login">🔐 Admin Giriş</a>
                             </li>
                         }
                         else
                         {
                             <li class="nav-item">
+                                <a class="nav-link text-light @(ViewContext.RouteData.Values["controller"]?.ToString() == "Menu"
+        && ViewContext.RouteData.Values["action"]?.ToString() == "Create" ? "active" : "")"
+                                   asp-controller="Menu" asp-action="Create">➕ Menü Ekle</a>
+                            </li>
+
+
+                            <li class="nav-item">
                                 <a class="nav-link text-danger" asp-controller="Account" asp-action="Logout">
                                     👤 Çıkış Yap (@Context.Session.GetString("AdminUser"))
                                 </a>
                             </li>
+
                         }
                     </ul>
                 </div>
-
+                </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
+    @if (ViewData["BodyClass"] == "home-hero")
+    {
+        @RenderBody()  <!-- Full width hero için container yok -->
+    }
+    else
+    {
         <div class="container">
-            &copy; 2025 - RestoranRezervasyon - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+    }
+
+    <footer class="border-top footer text-muted site-footer">
+        <div class="container">
+
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

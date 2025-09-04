@@ -1,0 +1,103 @@
+﻿@model RestoranRezervasyon.Models.MenuItem
+
+@{
+    ViewData["Title"] = "Yeni Menü Öğesi Ekle";
+}
+
+<div class="container content-below-navbar">
+    <h2 class="text-center mb-4 fw-bold text-primary">@ViewData["Title"]</h2>
+
+    <div class="card p-4 shadow-lg border-0 rounded-4 edit-card">
+        @* ModelState hataları *@
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-warning rounded-3">
+                <ul class="mb-0">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <li>@error.ErrorMessage</li>
+                    }
+                </ul>
+            </div>
+        }
+
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div class="row">
+                <!-- Sol taraf -->
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-semibold"></label>
+                        <input asp-for="Name" class="form-control rounded-3" placeholder="Yemeğin adı..." />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Price" class="form-label fw-semibold"></label>
+                        <input asp-for="Price" class="form-control rounded-3" type="number" step="0.01" placeholder="₺ Fiyat giriniz" />
+                        <span asp-validation-for="Price" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Description" class="form-control rounded-3" rows="3" placeholder="Açıklama giriniz..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <!-- Sağ taraf -->
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Category" class="form-label fw-semibold"></label>
+                        <select asp-for="Category" class="form-select rounded-3">
+                            <option value="">Kategori Seçiniz</option>
+                            <optgroup label="Başlangıçlar">
+                                <option value="Çorba">Çorba</option>
+                                <option value="Salata">Salata</option>
+                                <option value="Meze">Meze</option>
+                                <option value="Atıştırmalık">Atıştırmalık</option>
+                            </optgroup>
+                            <optgroup label="Ana Yemekler">
+                                <option value="Et Yemekleri">Et Yemekleri</option>
+                                <option value="Tavuk Yemekleri">Tavuk Yemekleri</option>
+                                <option value="Balık & Deniz Ürünleri">Balık & Deniz Ürünleri</option>
+                                <option value="Vejetaryen / Vegan">Vejetaryen / Vegan</option>
+                            </optgroup>
+                            <optgroup label="Tatlılar">
+                                <option value="Kek & Pasta">Kek & Pasta</option>
+                                <option value="Dondurma">Dondurma</option>
+                                <option value="Meyve Tabağı">Meyve Tabağı</option>
+                            </optgroup>
+                            <optgroup label="İçecekler">
+                                <option value="Alkolsüz İçecek">Alkolsüz İçecek</option>
+                                <option value="Alkollü İçecek">Alkollü İçecek</option>
+                                <option value="Kahve & Çay">Kahve & Çay</option>
+                            </optgroup>
+                        </select>
+                        <span asp-validation-for="Category" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3 text-center">
+                        <label class="form-label fw-semibold">Yemek Resmi</label>
+                        <div class="border rounded-3 p-3 bg-light">
+                            <input class="form-control" type="file" name="imageFile" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Butonlar -->
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <a asp-action="Index" class="btn btn-danger px-4">
+                    <i class="bi bi-arrow-left"></i> İptal
+                </a>
+                <button type="submit" class="btn btn-success px-4">
+                    <i class="bi bi-plus-circle"></i> Ekle
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
